@@ -18,6 +18,7 @@ export type ProcessStep = {
 export type ReviewItem = {
   quote: string;
   author: string;
+  rating: number;
 };
 
 export const navItems = [
@@ -91,14 +92,17 @@ export const reviews: ReviewItem[] = [
   {
     quote: "我家小狗以前洗澡会抖，这次出来很放松，毛也吹得特别蓬。",
     author: "柯基家长 林女士",
+    rating: 5,
   },
   {
     quote: "猫咪打结处理得很耐心，没有硬拉，回家后精神状态也很好。",
     author: "布偶家长 陈先生",
+    rating: 5,
   },
   {
     quote: "造型不是流水线那种，会先沟通脸型和长度，剪完很自然。",
     author: "比熊家长 小周",
+    rating: 5,
   },
 ];
 

@@ -139,6 +139,27 @@ function SectionHeading({
   );
 }
 
+function RatingDots({ rating }: { rating: number }) {
+  return (
+    <span
+      aria-label={`${rating.toFixed(1)} 星好评`}
+      className="inline-flex items-center gap-1.5"
+    >
+      <span aria-hidden="true" className="inline-flex gap-1">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <span
+            className={`h-2 w-2 rounded-full ${
+              index < rating ? "bg-honey" : "bg-black/10"
+            }`}
+            key={index}
+          />
+        ))}
+      </span>
+      <span className="text-xs font-extrabold text-muted">{rating.toFixed(1)}</span>
+    </span>
+  );
+}
+
 function Services() {
   return (
     <section className="py-24" id="services">
@@ -245,7 +266,10 @@ function Reviews() {
           {reviews.map((review) => (
             <article className="rounded-lg bg-white p-7 shadow-[0_16px_38px_rgba(33,48,51,0.08)]" key={review.author}>
               <p className="text-base leading-8 text-ink">“{review.quote}”</p>
-              <strong className="mt-5 block text-sm text-mint-dark">{review.author}</strong>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <strong className="text-sm text-mint-dark">{review.author}</strong>
+                <RatingDots rating={review.rating} />
+              </div>
             </article>
           ))}
         </div>
